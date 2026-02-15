@@ -43,11 +43,13 @@
     scoreEl.textContent = score;
   }
 
-  /** Создаёт одну мишень в случайном месте игровой зоны и добавляет её в DOM. */
+  /** Создаёт одну мишень (skull.png) в случайном месте игровой зоны и добавляет её в DOM. */
   function createTarget() {
     if (!isPlaying) return;
-    const target = document.createElement('div');
+    const target = document.createElement('img');
     target.className = 'target';
+    target.src = 'skull.png';
+    target.alt = 'Мишень';
     const pos = getRandomPosition(zoneEl, TARGET_SIZE);
     target.style.left = pos.left + 'px';
     target.style.top = pos.top + 'px';
