@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таймер-выживание</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="stat">
+        <span class="stat-label">Время:</span>
+        <span id="timer" class="timer-value">30</span>
+        <span class="stat-unit">сек</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Очки:</span>
+        <span id="score" class="score-value">0</span>
+      </div>
+      <button id="startBtn" class="btn-start">Старт</button>
+    </header>
+
+    <div id="gameZone" class="game-zone">
+      <!-- Мишени создаются через JS -->
+      <div id="gameOver" class="game-over hidden">
+      <p class="game-over-title">Время вышло!</p>
+      <p class="game-over-score">Итоговый счёт: <span id="finalScore">0</span></p>
+      <p class="game-over-stats">Попаданий: <span id="hitsCount">0</span>, Промахов: <span id="missesCount">0</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

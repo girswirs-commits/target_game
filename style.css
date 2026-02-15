@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+}
+
+.game-container {
+  text-align: center;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  font-size: 1.25rem;
+}
+
+.stat-label {
+  margin-right: 0.25rem;
+}
+
+.timer-value {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-value.low {
+  color: #f44;
+}
+
+.score-value {
+  font-weight: bold;
+  color: #6cf;
+}
+
+.btn-start {
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #4a7c59;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-start:hover:not(:disabled) {
+  background: #5a9c69;
+}
+
+.btn-start:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.game-zone {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background: #16213e;
+  border: 3px solid #0f3460;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.target {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e94560, #c23a51);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  animation: targetAppear 0.2s ease-out forwards;
+}
+
+.target.hit {
+  animation: targetHit 0.15s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes targetAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes targetHit {
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.game-over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 12px;
+  z-index: 10;
+}
+
+.game-over.hidden {
+  display: none;
+}
+
+.game-over-title {
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+  color: #e94560;
+}
+
+.game-over-score {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.game-over-stats {
+  font-size: 1rem;
+  margin: 0;
+  color: #aaa;
+}
+
+.game-container {
+  position: relative;
+}
