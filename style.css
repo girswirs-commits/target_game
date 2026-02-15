@@ -66,6 +66,18 @@ body {
   cursor: not-allowed;
 }
 
+.bonus-indicator {
+  font-size: 0.9rem;
+  color: #ffc107;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.bonus-indicator.visible {
+  opacity: 1;
+}
+
 .game-zone {
   position: relative;
   width: 600px;
@@ -90,6 +102,16 @@ body {
 .target.hit {
   animation: targetHit 0.15s ease-out forwards;
   pointer-events: none;
+}
+
+.bonus-star {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: targetAppear 0.25s ease-out forwards;
 }
 
 @keyframes targetAppear {

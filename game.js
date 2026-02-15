@@ -4,6 +4,9 @@
   const SPAWN_INTERVAL_MS = 1500;
   const POINTS_HIT = 10;
   const PENALTY_MISS = 5;
+  const BONUS_EXTRA_POINTS = 10;
+  const BONUS_DURATION_MS = 5000;
+  const CONSECUTIVE_FOR_STAR = 10;
 
   const zoneEl = document.getElementById('gameZone');
   const timerEl = document.getElementById('timer');
@@ -21,6 +24,11 @@
   let hits = 0;
   let misses = 0;
   let isPlaying = false;
+  let consecutiveHits = 0;
+  let bonusActive = false;
+  let bonusEndTime = 0;
+  let starSpawned = false;
+  let bonusTimeoutId = null;
 
   /** Возвращает случайные координаты left/top в пределах игровой зоны (мишень не выходит за границы). */
   function getRandomPosition(zoneElement, targetSize) {
@@ -54,6 +62,44 @@
     target.style.left = pos.left + 'px';
     target.style.top = pos.top + 'px';
     zoneEl.appendChild(target);
+  }
+
+  /** Появляется при 10 попаданиях подряд; при клике даёт бонус к очкам на 5 секунд. */
+  function spawnStar() {
+    if (starSpawned || !isPlaying) return;
+    const star = document.createElement('img');
+    star.className = 'bonus-star';
+    star.src = 'star.png';
+    star.alt = 'Бонус';
+    const pos = getRandomPosition(zoneEl, TARGET_SIZE);
+    star.style.left = pos.left + 'px';
+    star.style.top = pos.top + 'px';
+    zoneEl.appendChild(star);
+    starSpawned = true;
+  }
+
+  /** Включает бонус к очкам на 5 секунд и обновляет индикатор. */
+  function activateBonus() {
+    bonusActive = true;
+    bonusEndTime = Date.now() + BONUS_DURATION_MS;
+    if (bonusTimeoutId) clearTimeout(bonusTimeoutId);
+    bonusTimeoutId = setTimeout(function () {
+      bonusActive = false;
+      bonusTimeoutId = null;
+      updateBonusIndicator();
+
+
+
+    }, BONUS_DURATION_MS);
+    updateBonusIndicator();
+  }
+
+  /** Показывает или скрывает надпись о активном бонусе. */
+  function updateBonusIndicator() {
+    const el = document.getElementById('bonusIndicator');
+    if (!el) return;
+    el.classList.toggle('visible', bonusActive);
+    if (bonusActive) el.textContent = 'Бонус +' + BONUS_EXTRA_POINTS + ' очков!';
   }
 
   /** Запускает обратный отсчёт; по истечении времени вызывает endGame(). */
@@ -90,6 +136,11 @@
     }
     const targets = zoneEl.querySelectorAll('.target');
     targets.forEach(function (t) { t.remove(); });
+    const stars = zoneEl.querySelectorAll('.bonus-star');
+    stars.forEach(function (s) { s.remove(); });
+    if (bonusTimeoutId) clearTimeout(bonusTimeoutId);
+    starSpawned = false;
+    bonusActive = false;
     finalScoreEl.textContent = score;
     hitsCountEl.textContent = hits;
     missesCountEl.textContent = misses;
@@ -104,6 +155,11 @@
     score = 0;
     hits = 0;
     misses = 0;
+    consecutiveHits = 0;
+    bonusActive = false;
+    starSpawned = false;
+    if (bonusTimeoutId) clearTimeout(bonusTimeoutId);
+    bonusTimeoutId = null;
     gameOverEl.classList.add('hidden');
     startBtn.disabled = true;
     startBtn.textContent = 'Старт...';
@@ -112,12 +168,25 @@
     startSpawning();
   }
 
-  /** Обработчик клика по зоне: попадание по мишени — очки и удаление; клик мимо — штраф. */
+  /** Обработчик клика по зоне: мишень — очки (с бонусом при активном); звезда — активация бонуса; промах — штраф. */
   zoneEl.addEventListener('click', function (e) {
     if (!isPlaying) return;
+    if (e.target.classList.contains('bonus-star')) {
+      e.target.remove();
+      starSpawned = false;
+      activateBonus();
+      return;
+    }
     if (e.target.classList.contains('target')) {
       hits++;
-      score += POINTS_HIT;
+      if (bonusActive && Date.now() >= bonusEndTime) bonusActive = false;
+      const points = POINTS_HIT + (bonusActive ? BONUS_EXTRA_POINTS : 0);
+      score += points;
+      consecutiveHits++;
+      if (consecutiveHits === CONSECUTIVE_FOR_STAR) {
+        spawnStar();
+        consecutiveHits = 0;
+      }
       e.target.classList.add('hit');
       setTimeout(function () {
         if (e.target.parentNode) e.target.remove();
@@ -125,6 +194,7 @@
       updateScoreDisplay();
     } else {
       misses++;
+      consecutiveHits = 0;
       score = Math.max(0, score - PENALTY_MISS);
       updateScoreDisplay();
     }
@@ -134,4 +204,5 @@
 
   updateTimerDisplay();
   updateScoreDisplay();
+  updateBonusIndicator();
 })();
