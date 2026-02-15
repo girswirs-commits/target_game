@@ -1,0 +1,16 @@
+{
+  "name": "timer-survival",
+  "version": "1.0.0",
+  "description": "Игра «Таймер-выживание» — кликай по мишеням за отведённое время",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "install-deps": "npm install"
+  },
+  "keywords": ["game", "electron"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
